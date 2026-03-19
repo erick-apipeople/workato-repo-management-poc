@@ -1,0 +1,14 @@
+# This workflow will build and deploy to Workato
+name: Deploy Workato Application to APIP Dev Workspace
+on:
+  push:
+    branches:
+      - develop
+      
+jobs:
+  build-deploy-run-tests:
+    uses: apipeople/ap-devops/.github/workflows/workato-app-bundler-deploy-and-test.yml@v9.0
+    with:
+      environment: apip-dev
+      title: Workato Connector Version Management POC
+    secrets: inherit

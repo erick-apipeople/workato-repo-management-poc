@@ -1,0 +1,20 @@
+# This workflow will build and deploy to Workato
+name: Deploy Workato Application to Client Workspace
+on:
+  workflow_dispatch:
+    inputs:
+      workspace_environment:
+        description: 'Environment to deploy to'
+        required: true
+        options:
+          - apip-dev
+          - shermen-dev
+          - fortis-dev
+      
+jobs:
+  build-deploy-run-tests:
+    uses: apipeople/ap-devops/.github/workflows/workato-app-bundler-deploy-and-test.yml@v9.0
+    with:
+      environment: ${{ inputs.workspace_environment }}
+      title: Workato Connector Version Management POC
+    secrets: inherit
